@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Question to God</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #f7f3e9;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-weight: normal;
+      color: #444;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+      font-size: 22px;
+      max-width: 90%;
+      color: #222;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    #yes {
+      background: #4caf50;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: fixed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Question to God</h2>
+  <h1>Will You help Kasturi recover what is rightfully hers?</h1>
+
+  <button id="yes" onclick="yesClicked()">I will</button>
+  <button id="no" onclick="moveNo()" ontouchstart="moveNo()">I won’t</button>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClicked() {
+      alert("Have faith. Justice will be done.");
+    }
+  </script>
+
+</body>
+</html>
